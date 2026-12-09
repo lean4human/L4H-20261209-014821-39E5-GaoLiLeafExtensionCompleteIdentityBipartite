@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite connected simple graph with at least two vertices.",
+      "id": "domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [Nontrivial V] (G : SimpleGraph V),\n    G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each vertex $v$, let $G_v$ be the graph obtained from $G$ by adding a new vertex and joining it by a single edge to $v$.",
+      "id": "leaf",
+      "lean_fragment": "| some x, some y => G.Adj x y\n    | none, some y => y = v\n    | some x, none => x = v\n    | none, none => False",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a single chip configuration on all vertices of $G_v$ whose restriction to the nonsink vertices is the recurrent identity for every choice of sink $s$, including the new leaf.",
+      "id": "all-sinks",
+      "lean_fragment": "∃ c : V → ℕ, ∀ s : V, gaoLiRecurrentIdentity G s (fun v => c v.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A legal firing at a nonsink vertex with at least its degree in chips sends one chip along each incident edge, and chips arriving at the sink are discarded.",
+      "id": "firing",
+      "lean_fragment": "G.degree v.val ≤ c v ∧ ∀ w,\n    d w = if w = v then c w - G.degree v.val\n          else if G.Adj v.val w.val then c w + 1 else c w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is recurrent if it is stable and can be reached from every stable configuration by adding chips and then stabilizing by legal firings.",
+      "id": "recurrence",
+      "lean_fragment": "gaoLiStable G s c ∧\n    (∀ d : gaoLiChipConfig s, gaoLiStable G s d → ∃ e : gaoLiChipConfig s,\n      Relation.ReflTransGen (gaoLiLegalFire G s) (fun v => d v + e v) c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrent identity is the recurrent configuration $c$ in the zero class, equivalently $c=\\Delta_s f$ for some integer vector $f$.",
+      "id": "zero-class",
+      "lean_fragment": "∃ f : {v : V // v ≠ s} → ℤ, ∀ v : {v : V // v ≠ s},\n      (c v : ℤ) = Finset.univ.sum fun w : {w : V // w ≠ s} =>\n        G.lapMatrix ℤ v.val w.val * f w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $G$ is bipartite.",
+      "id": "conclusion",
+      "lean_fragment": "(∀ v : V, gaoLiCompleteIdentity (gaoLiAttachLeaf G v)) → G.IsBipartite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-093fc26b8dd4cffb0a7b95b6c3429e74a6f2cc1b",
+  "reading": {
+    "en": {
+      "contribution": "Each extension has a common chip configuration whose restriction at any sink is the recurrent sandpile identity. The conjectured conclusion is bipartiteness of the original graph.",
+      "credit": "Yibo Gao and Rupert Li proposed Conjecture 5.3 in arXiv:2008.10079v1. Proposition 5.1, Theorem 5.2 and the application of Proposition 3.2 give the graph families. The authors report computation on connected graphs of order at most ten.",
+      "motivation": "Does all-sink compatibility of the recurrent identities in every one-leaf extension force a two-coloring of the original graph?",
+      "statement": "Let $G$ be a finite connected simple graph with at least two vertices. For each vertex $v$, let $G_v$ be the graph obtained from $G$ by adding a new vertex and joining it by a single edge to $v$.\n\nSuppose every $G_v$ has the **complete identity property**. For each $v$, this means there is a single chip configuration on all vertices of $G_v$ whose restriction to the nonsink vertices is the recurrent identity for every choice of sink $s$, including the new leaf. Then $G$ is bipartite.",
+      "title": "Gao–Li Conjecture 5.3 on complete identity after attaching a leaf"
+    },
+    "zh": {
+      "contribution": "每张添叶图各有一份全顶点配置，其在任意汇点的非汇点限制都是沙堆群的循环单位元。猜想的结论为原图是二部图。",
+      "credit": "Yibo Gao 与 Rupert Li 在 arXiv:2008.10079v1 第 5 节提出猜想 5.3。命题 5.1、定理 5.2 及命题 3.2 的推论分别给出偶圈、完全二部图和树的例子。两位作者报告了对至多十个顶点的连通图的计算。",
+      "motivation": "若在每个顶点分别添一片叶所得的图都具有跨汇点相容的循环单位元，原图是否必能二着色？",
+      "statement": "设 $G$ 是一个至少有两个顶点的有限连通简单图。对每个顶点 $v$，令 $G_v$ 为在 $G$ 中新增一个顶点，并以一条边把它与 $v$ 相连所得的图。\n\n假设每个 $G_v$ 都具有**完全恒等性质**。这就是说，对每个 $v$，在 $G_v$ 的所有顶点上存在一份共同的筹码配置。无论哪个顶点被选为汇点 $s$，包括新叶，这份配置在非汇点上的限制都是相应的循环单位元。则 $G$ 是二部图。",
+      "title": "Gao–Li 猜想 5.3：添一片叶后的完全恒等性质与二部性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-014821-39E5-GaoLiLeafExtensionCompleteIdentityBipartite",
+  "review_scope": {
+    "boundary_cases": "Nontrivial graphs are the standing domain in Section 2. A one-vertex graph is already bipartite. The new leaf is included among the sinks.",
+    "correspondence": {
+      "conclusion": "The original graph is bipartite.",
+      "correspondence": "Option labels the new leaf and preserves the original graph. Each extension has its own common configuration and the choice of sink removes one coordinate.",
+      "definitions": "Definitions 2.2 and 2.3 give the stable accessible zero-class representative. Definition 5.1 quantifies a common configuration over all vertices before choosing the sink.",
+      "hypotheses": "For each original vertex, its one-leaf extension has the complete identity property.",
+      "reviewer": "site-review-iAl0AzPfxpsCqA9ANaf9ltsCnvebrKcwS2RCFmW60r0",
+      "scope": "This is the full Conjecture 5.3. Question 3.5 and the two Section 6 graph product conjectures are independent questions.",
+      "source_statement": "Yibo Gao and Rupert Li, arXiv:2008.10079v1, Section 5, Conjecture 5.3, p. 21. https://arxiv.org/html/2008.10079v1#S5.Thmtheorem3"
+    },
+    "dependencies": "The frozen target imports Mathlib SimpleGraph.Bipartite and SimpleGraph.LapMatrix. The source gives uniqueness of stabilization and of the recurrent representative of each class.",
+    "domains": "Finite undirected simple graphs with at least two vertices. Chip counts are natural numbers and the reduced Laplacian acts on integer vectors.",
+    "nonvacuity": "The paper gives trees, even cycles and complete bipartite graphs satisfying the hypothesis. Adding the leaf preserves connectedness.",
+    "preparer": "site-publication-093fc26b8dd4cffb0a7b95b6c3429e74a6f2cc1b",
+    "reviewer": "site-review-iAl0AzPfxpsCqA9ANaf9ltsCnvebrKcwS2RCFmW60r0",
+    "source_sha256": "0878b18e59310c42db4c54960064b22332f3165bbd5ea8c2ae5660c34fc8e99c",
+    "target_digest": "81550cdbb0cd1b29de21f17723db861cdc34caf7253bc29d68a90b0f89d4298b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yibo Gao",
+      "Rupert Li"
+    ],
+    "locator": "arXiv:2008.10079v1, Section 5, Conjecture 5.3, p. 21. Definitions 2.2–2.3 and 5.1.",
+    "path": "README.md",
+    "prior_credit": "Gao and Li state the conjecture and report a computer search on connected graphs with at most ten vertices. Their Proposition 5.1 and Theorem 5.2 establish the leaf-extension hypothesis for even cycles and complete bipartite graphs. The paragraph before the conjecture also derives the hypothesis for trees from Proposition 3.2.",
+    "revision": "093fc26b8dd4cffb0a7b95b6c3429e74a6f2cc1b",
+    "sha256": "0878b18e59310c42db4c54960064b22332f3165bbd5ea8c2ae5660c34fc8e99c"
+  },
+  "source_digest": "0878b18e59310c42db4c54960064b22332f3165bbd5ea8c2ae5660c34fc8e99c",
+  "sources": {
+    "README.md": {
+      "sha256": "0878b18e59310c42db4c54960064b22332f3165bbd5ea8c2ae5660c34fc8e99c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Bipartite\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\n\n/-- The new vertex is `none`, and its only neighbor is `some v`. -/\ndef gaoLiAttachLeaf {V : Type} (G : SimpleGraph V) (v : V) : SimpleGraph (Option V) where\n  Adj a b := match a, b with\n    | some x, some y => G.Adj x y\n    | none, some y => y = v\n    | some x, none => x = v\n    | none, none => False\n  symm.symm := by\n    intro a b h\n    cases a <;> cases b\n    · exact h\n    · exact h\n    · exact h\n    · exact G.adj_symm h\n  loopless.irrefl := by\n    intro a\n    cases a with\n    | none => exact id\n    | some x => exact G.loopless.irrefl x\n\n/-- A configuration assigns a natural number of chips to each nonsink vertex. -/\nabbrev gaoLiChipConfig {V : Type} (s : V) := {v : V // v ≠ s} → ℕ\n\ndef gaoLiStable {V : Type} [Fintype V] (G : SimpleGraph V) (s : V)\n    (c : gaoLiChipConfig s) : Prop := by\n  classical\n  exact ∀ v, c v < G.degree v.val\n\n/-- One active nonsink vertex fires. An edge to the sink contributes to the cost\nof firing, and the chip sent along that edge leaves the configuration. -/\ndef gaoLiLegalFire {V : Type} [Fintype V] (G : SimpleGraph V) (s : V)\n    (c d : gaoLiChipConfig s) : Prop := by\n  classical\n  exact ∃ v, G.degree v.val ≤ c v ∧ ∀ w,\n    d w = if w = v then c w - G.degree v.val\n          else if G.Adj v.val w.val then c w + 1 else c w\n\n/-- A stable configuration is recurrent if every stable configuration can reach it\nafter adding chips and performing a finite sequence of legal firings. The identity\nis the recurrent configuration in the image of the reduced integer Laplacian. -/\ndef gaoLiRecurrentIdentity {V : Type} [Fintype V] (G : SimpleGraph V) (s : V)\n    (c : gaoLiChipConfig s) : Prop := by\n  classical\n  exact gaoLiStable G s c ∧\n    (∀ d : gaoLiChipConfig s, gaoLiStable G s d → ∃ e : gaoLiChipConfig s,\n      Relation.ReflTransGen (gaoLiLegalFire G s) (fun v => d v + e v) c) ∧\n    (∃ f : {v : V // v ≠ s} → ℤ, ∀ v : {v : V // v ≠ s},\n      (c v : ℤ) = Finset.univ.sum fun w : {w : V // w ≠ s} =>\n        G.lapMatrix ℤ v.val w.val * f w)\n\n/-- One full configuration restricts to the recurrent identity for every sink. -/\ndef gaoLiCompleteIdentity {V : Type} [Fintype V] (G : SimpleGraph V) : Prop :=\n  ∃ c : V → ℕ, ∀ s : V, gaoLiRecurrentIdentity G s (fun v => c v.val)\n\n/-- Gao–Li, arXiv:2008.10079v1, Conjecture 5.3, p. 21. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [Nontrivial V] (G : SimpleGraph V),\n    G.Connected → (∀ v : V, gaoLiCompleteIdentity (gaoLiAttachLeaf G v)) → G.IsBipartite\n",
+    "state": "preparing",
+    "target_digest": "81550cdbb0cd1b29de21f17723db861cdc34caf7253bc29d68a90b0f89d4298b"
+  },
+  "target_id": "proposition"
+}

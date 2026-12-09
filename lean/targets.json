@@ -24,6 +24,30 @@
           "value": "该猜想问的是，如果在任一顶点单独添叶后，不同汇点的循环单位元都能由同一个筹码配置给出，那么原图是否必能二着色。"
         }
       },
+      "review": {
+        "boundary_cases": "Nontrivial graphs are the standing domain in Section 2. A one-vertex graph is already bipartite. The new leaf is included among the sinks.",
+        "correspondence": {
+          "conclusion": "The original graph is bipartite.",
+          "correspondence": "Option labels the new leaf and preserves the original graph. Each extension has its own common configuration and the choice of sink removes one coordinate.",
+          "definitions": "Definitions 2.2 and 2.3 give the stable accessible zero-class representative. Definition 5.1 quantifies a common configuration over all vertices before choosing the sink.",
+          "hypotheses": "For each original vertex, its one-leaf extension has the complete identity property.",
+          "reviewer": "site-review-iAl0AzPfxpsCqA9ANaf9ltsCnvebrKcwS2RCFmW60r0",
+          "scope": "This is the full Conjecture 5.3. Question 3.5 and the two Section 6 graph product conjectures are independent questions.",
+          "source_statement": "Yibo Gao and Rupert Li, arXiv:2008.10079v1, Section 5, Conjecture 5.3, p. 21. https://arxiv.org/html/2008.10079v1#S5.Thmtheorem3"
+        },
+        "dependencies": "The frozen target imports Mathlib SimpleGraph.Bipartite and SimpleGraph.LapMatrix. The source gives uniqueness of stabilization and of the recurrent representative of each class.",
+        "domains": "Finite undirected simple graphs with at least two vertices. Chip counts are natural numbers and the reduced Laplacian acts on integer vectors.",
+        "evidence": {
+          "audit_sha256": "9f42513984a325f2c8b0c6bf3f503496daee323c7d31e0beddf7d30d724a78bc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b04445768ec5d39031a08588cbfe75e4d5bc80a6317893c4068bcb8185f6b8e4"
+        },
+        "nonvacuity": "The paper gives trees, even cycles and complete bipartite graphs satisfying the hypothesis. Adding the leaf preserves connectedness.",
+        "preparer": "site-publication-093fc26b8dd4cffb0a7b95b6c3429e74a6f2cc1b",
+        "reviewer": "site-review-iAl0AzPfxpsCqA9ANaf9ltsCnvebrKcwS2RCFmW60r0",
+        "source_sha256": "0878b18e59310c42db4c54960064b22332f3165bbd5ea8c2ae5660c34fc8e99c",
+        "target_digest": "81550cdbb0cd1b29de21f17723db861cdc34caf7253bc29d68a90b0f89d4298b"
+      },
       "source": {
         "authors": [
           "Yibo Gao",
@@ -35,7 +59,7 @@
         "revision": "093fc26b8dd4cffb0a7b95b6c3429e74a6f2cc1b",
         "sha256": "0878b18e59310c42db4c54960064b22332f3165bbd5ea8c2ae5660c34fc8e99c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "81550cdbb0cd1b29de21f17723db861cdc34caf7253bc29d68a90b0f89d4298b"
     }
   }

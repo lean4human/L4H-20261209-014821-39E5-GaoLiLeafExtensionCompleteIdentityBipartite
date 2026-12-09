@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nontrivial graphs are the standing domain in Section 2. A one-vertex graph is already bipartite. The new leaf is included among the sinks.",
+      "clause": "domain",
+      "conclusion": "The original graph is bipartite.",
+      "definitions": "SimpleGraph encodes undirected edges without loops or multiplicities. Connected is the original graph hypothesis.",
+      "dependencies": "The frozen target imports Mathlib SimpleGraph.Bipartite and SimpleGraph.LapMatrix. The source gives uniqueness of stabilization and of the recurrent representative of each class.",
+      "hypotheses": "For each original vertex, its one-leaf extension has the complete identity property.",
+      "nonvacuity": "The paper gives trees, even cycles and complete bipartite graphs satisfying the hypothesis. Adding the leaf preserves connectedness.",
+      "quantifiers": "All finite simple graphs of order at least two are represented. Vertices may be relabeled onto Fin n.",
+      "scope_and_credit": "Yibo Gao and Rupert Li proposed Conjecture 5.3 in arXiv:2008.10079v1. Proposition 5.1, Theorem 5.2 and the application of Proposition 3.2 give the graph families. The authors report computation on connected graphs of order at most ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nontrivial graphs are the standing domain in Section 2. A one-vertex graph is already bipartite. The new leaf is included among the sinks.",
+      "clause": "leaf",
+      "conclusion": "The original graph is bipartite.",
+      "definitions": "The some vertices preserve all old edges and none is adjacent only to some v.",
+      "dependencies": "The frozen target imports Mathlib SimpleGraph.Bipartite and SimpleGraph.LapMatrix. The source gives uniqueness of stabilization and of the recurrent representative of each class.",
+      "hypotheses": "For each original vertex, its one-leaf extension has the complete identity property.",
+      "nonvacuity": "The paper gives trees, even cycles and complete bipartite graphs satisfying the hypothesis. Adding the leaf preserves connectedness.",
+      "quantifiers": "For each old vertex the extension is formed separately.",
+      "scope_and_credit": "Yibo Gao and Rupert Li proposed Conjecture 5.3 in arXiv:2008.10079v1. Proposition 5.1, Theorem 5.2 and the application of Proposition 3.2 give the graph families. The authors report computation on connected graphs of order at most ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nontrivial graphs are the standing domain in Section 2. A one-vertex graph is already bipartite. The new leaf is included among the sinks.",
+      "clause": "all-sinks",
+      "conclusion": "The original graph is bipartite.",
+      "definitions": "The recurrent identity test uses the restriction of the common configuration to the nonsink subtype.",
+      "dependencies": "The frozen target imports Mathlib SimpleGraph.Bipartite and SimpleGraph.LapMatrix. The source gives uniqueness of stabilization and of the recurrent representative of each class.",
+      "hypotheses": "For each original vertex, its one-leaf extension has the complete identity property.",
+      "nonvacuity": "The paper gives trees, even cycles and complete bipartite graphs satisfying the hypothesis. Adding the leaf preserves connectedness.",
+      "quantifiers": "Each extension admits one configuration chosen before quantification over all sinks.",
+      "scope_and_credit": "Yibo Gao and Rupert Li proposed Conjecture 5.3 in arXiv:2008.10079v1. Proposition 5.1, Theorem 5.2 and the application of Proposition 3.2 give the graph families. The authors report computation on connected graphs of order at most ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nontrivial graphs are the standing domain in Section 2. A one-vertex graph is already bipartite. The new leaf is included among the sinks.",
+      "clause": "firing",
+      "conclusion": "The original graph is bipartite.",
+      "definitions": "The active vertex loses its full degree and each adjacent nonsink gains one. The sink has no coordinate.",
+      "dependencies": "The frozen target imports Mathlib SimpleGraph.Bipartite and SimpleGraph.LapMatrix. The source gives uniqueness of stabilization and of the recurrent representative of each class.",
+      "hypotheses": "For each original vertex, its one-leaf extension has the complete identity property.",
+      "nonvacuity": "The paper gives trees, even cycles and complete bipartite graphs satisfying the hypothesis. Adding the leaf preserves connectedness.",
+      "quantifiers": "The active vertex and all stored coordinates are nonsinks.",
+      "scope_and_credit": "Yibo Gao and Rupert Li proposed Conjecture 5.3 in arXiv:2008.10079v1. Proposition 5.1, Theorem 5.2 and the application of Proposition 3.2 give the graph families. The authors report computation on connected graphs of order at most ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nontrivial graphs are the standing domain in Section 2. A one-vertex graph is already bipartite. The new leaf is included among the sinks.",
+      "clause": "recurrence",
+      "conclusion": "The original graph is bipartite.",
+      "definitions": "Stability means every nonsink count is strictly below degree. A finite legal sequence ending at stable c realizes stabilization as in Definition 2.2.",
+      "dependencies": "The frozen target imports Mathlib SimpleGraph.Bipartite and SimpleGraph.LapMatrix. The source gives uniqueness of stabilization and of the recurrent representative of each class.",
+      "hypotheses": "For each original vertex, its one-leaf extension has the complete identity property.",
+      "nonvacuity": "The paper gives trees, even cycles and complete bipartite graphs satisfying the hypothesis. Adding the leaf preserves connectedness.",
+      "quantifiers": "Each stable starting configuration has its own nonnegative chip increment.",
+      "scope_and_credit": "Yibo Gao and Rupert Li proposed Conjecture 5.3 in arXiv:2008.10079v1. Proposition 5.1, Theorem 5.2 and the application of Proposition 3.2 give the graph families. The authors report computation on connected graphs of order at most ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nontrivial graphs are the standing domain in Section 2. A one-vertex graph is already bipartite. The new leaf is included among the sinks.",
+      "clause": "zero-class",
+      "conclusion": "The original graph is bipartite.",
+      "definitions": "The nonsink subtypes delete the sink row and column, retaining full degrees. Together with recurrence the image equation gives Definition 2.3.",
+      "dependencies": "The frozen target imports Mathlib SimpleGraph.Bipartite and SimpleGraph.LapMatrix. The source gives uniqueness of stabilization and of the recurrent representative of each class.",
+      "hypotheses": "For each original vertex, its one-leaf extension has the complete identity property.",
+      "nonvacuity": "The paper gives trees, even cycles and complete bipartite graphs satisfying the hypothesis. Adding the leaf preserves connectedness.",
+      "quantifiers": "At each sink an integer vector solves the equation at every nonsink row.",
+      "scope_and_credit": "Yibo Gao and Rupert Li proposed Conjecture 5.3 in arXiv:2008.10079v1. Proposition 5.1, Theorem 5.2 and the application of Proposition 3.2 give the graph families. The authors report computation on connected graphs of order at most ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nontrivial graphs are the standing domain in Section 2. A one-vertex graph is already bipartite. The new leaf is included among the sinks.",
+      "clause": "conclusion",
+      "conclusion": "The original graph is bipartite.",
+      "definitions": "Mathlib IsBipartite means that the original graph has a proper two-coloring.",
+      "dependencies": "The frozen target imports Mathlib SimpleGraph.Bipartite and SimpleGraph.LapMatrix. The source gives uniqueness of stabilization and of the recurrent representative of each class.",
+      "hypotheses": "For each original vertex, its one-leaf extension has the complete identity property.",
+      "nonvacuity": "The paper gives trees, even cycles and complete bipartite graphs satisfying the hypothesis. Adding the leaf preserves connectedness.",
+      "quantifiers": "The antecedent applies to extensions at all original vertices.",
+      "scope_and_credit": "Yibo Gao and Rupert Li proposed Conjecture 5.3 in arXiv:2008.10079v1. Proposition 5.1, Theorem 5.2 and the application of Proposition 3.2 give the graph families. The authors report computation on connected graphs of order at most ten.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b04445768ec5d39031a08588cbfe75e4d5bc80a6317893c4068bcb8185f6b8e4",
+  "repository": "lean4human/L4H-20261209-014821-39E5-GaoLiLeafExtensionCompleteIdentityBipartite",
+  "reviewer_operation": "site-review-iAl0AzPfxpsCqA9ANaf9ltsCnvebrKcwS2RCFmW60r0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 2 gives the standing graph domain, legal firings, stability, accessibility and the reduced Laplacian zero class. Definition 5.1 gives a common configuration with its sink coordinate removed in each instance. The paragraph preceding Conjecture 5.3 identifies the single tree of size one with a single added edge and vertex. The implication concludes bipartiteness of the original graph. The cited graph families and the computation give partial evidence. The three-dimensional cube shows that the converse fails.",
+  "source_digest": "0878b18e59310c42db4c54960064b22332f3165bbd5ea8c2ae5660c34fc8e99c",
+  "target_id": "proposition"
+}
