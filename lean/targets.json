@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-014821-39E5-GaoLiLeafExtensionCompleteIdentityBipartite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite connected simple graph with at least two vertices. For each vertex $v$, let $G_v$ be the graph obtained from $G$ by adding a new vertex and joining it by a single edge to $v$.\n\nSuppose every $G_v$ has the **complete identity property**. For each $v$, this means there is a single chip configuration on all vertices of $G_v$ whose restriction to the nonsink vertices is the recurrent identity for every choice of sink $s$, including the new leaf. Then $G$ is bipartite.",
+          "title": "Gao–Li Conjecture 5.3 on complete identity after attaching a leaf",
+          "value": "The conjecture asks whether compatibility of the recurrent identities across all sinks in each one-leaf extension forces a two-coloring of the original graph."
+        },
+        "zh": {
+          "statement": "设 $G$ 是一个至少有两个顶点的有限连通简单图。对每个顶点 $v$，令 $G_v$ 为在 $G$ 中新增一个顶点，并以一条边把它与 $v$ 相连所得的图。\n\n假设每个 $G_v$ 都具有**完全恒等性质**。这就是说，对每个 $v$，在 $G_v$ 的所有顶点上存在一份共同的筹码配置。无论哪个顶点被选为汇点 $s$，包括新叶，这份配置在非汇点上的限制都是相应的循环单位元。则 $G$ 是二部图。",
+          "title": "Gao–Li 猜想 5.3：添一片叶后的完全恒等性质与二部性",
+          "value": "该猜想问的是，如果在任一顶点单独添叶后，不同汇点的循环单位元都能由同一个筹码配置给出，那么原图是否必能二着色。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yibo Gao",
+          "Rupert Li"
+        ],
+        "locator": "arXiv:2008.10079v1, Section 5, Conjecture 5.3, p. 21. Definitions 2.2–2.3 and 5.1.",
+        "path": "README.md",
+        "prior_credit": "Gao and Li state the conjecture and report a computer search on connected graphs with at most ten vertices. Their Proposition 5.1 and Theorem 5.2 establish the leaf-extension hypothesis for even cycles and complete bipartite graphs. The paragraph before the conjecture also derives the hypothesis for trees from Proposition 3.2.",
+        "revision": "093fc26b8dd4cffb0a7b95b6c3429e74a6f2cc1b",
+        "sha256": "0878b18e59310c42db4c54960064b22332f3165bbd5ea8c2ae5660c34fc8e99c"
+      },
+      "state": "preparing",
+      "target_digest": "81550cdbb0cd1b29de21f17723db861cdc34caf7253bc29d68a90b0f89d4298b"
+    }
+  }
 }
